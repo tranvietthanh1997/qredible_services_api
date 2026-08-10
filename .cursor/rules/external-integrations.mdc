@@ -1,0 +1,109 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+# External Integrations and API Services
+
+## AWS Services
+
+### AWS Textract
+- **Service**: [src/aws/textract.service.ts](mdc:src/aws/textract.service.ts)
+- **Response Objects**: [src/aws/ro/TextractQueryResult.ro.ts](mdc:src/aws/ro/TextractQueryResult.ro.ts)
+- **Configuration**: [src/aws/aws.module.ts](mdc:src/aws/aws.module.ts)
+
+### AWS SES
+- **Email Service**: [src/aws/awsSes.service.ts](mdc:src/aws/awsSes.service.ts)
+- **Usage**: Email delivery for notifications and alerts
+
+### S3 Storage
+- **Storage Service**: [src/s3Storage/](mdc:src/s3Storage)
+- **Helper**: [src/s3Storage/s3.storage.helper.ts](mdc:src/s3Storage/s3.storage.helper.ts)
+- **Controller**: [src/s3Storage/s3Storage.controller.ts](mdc:src/s3Storage/s3Storage.controller.ts)
+
+## Google Services
+
+### Google API Integration
+- **Module**: [src/google/google.module.ts](mdc:src/google/google.module.ts)
+- **Service**: [src/google/google.service.ts](mdc:src/google/google.service.ts)
+- **Controller**: [src/google/google.controller.ts](mdc:src/google/google.controller.ts)
+- **Helpers**: [src/google/helper/](mdc:src/google/helper)
+- **Interfaces**: [src/google/interface/](mdc:src/google/interface)
+
+### Google Issue Management
+- **Issue Service**: [src/issue/googleIssue.service.ts](mdc:src/issue/googleIssue.service.ts)
+- **Import Processor**: [src/issue/GoogleIssueImport.processor.ts](mdc:src/issue/GoogleIssueImport.processor.ts)
+
+## External APIs
+
+### BBB (Better Business Bureau)
+- **Module**: [src/bbb/bbb.module.ts](mdc:src/bbb/bbb.module.ts)
+- **Service**: [src/bbb/bbb.service.ts](mdc:src/bbb/bbb.service.ts)
+- **Controller**: [src/bbb/bbb.controller.ts](mdc:src/bbb/bbb.controller.ts)
+- **Constants**: [src/bbb/bbb.constant.ts](mdc:src/bbb/bbb.constant.ts)
+- **Interfaces**: [src/bbb/interface/](mdc:src/bbb/interface)
+
+### FDA Integration
+- **Helper**: [src/fda/fda.helper.ts](mdc:src/fda/fda.helper.ts)
+- **Response Objects**: [src/fda/ro/](mdc:src/fda/ro)
+
+### Zyte Integration
+- **Module**: [src/zyte/Zyte.module.ts](mdc:src/zyte/Zyte.module.ts)
+- **Service**: [src/zyte/ZyteClient.service.ts](mdc:src/zyte/ZyteClient.service.ts)
+- **DTOs**: [src/zyte/dto/](mdc:src/zyte/dto)
+
+## Document Processing
+
+### OCR Services
+- **OCR Module**: [src/ocr/Ocr.module.ts](mdc:src/ocr/Ocr.module.ts)
+- **OCR Controller**: [src/ocr/Ocr.controller.ts](mdc:src/ocr/Ocr.controller.ts)
+- **OCR Constants**: [src/ocr/Ocr.constant.ts](mdc:src/ocr/Ocr.constant.ts)
+
+### OCR Data Extraction
+- **Module**: [src/ocrDataExtraction/OcrDataExtraction.module.ts](mdc:src/ocrDataExtraction/OcrDataExtraction.module.ts)
+- **Controller**: [src/ocrDataExtraction/OcrDataExtraction.controller.ts](mdc:src/ocrDataExtraction/OcrDataExtraction.controller.ts)
+- **Constants**: [src/ocrDataExtraction/OcrDataExtraction.constant.ts](mdc:src/ocrDataExtraction/OcrDataExtraction.constant.ts)
+
+## Email Services
+
+### Mail System
+- **Module**: [src/mail/mail.module.ts](mdc:src/mail/mail.module.ts)
+- **Service**: [src/mail/mail.service.ts](mdc:src/mail/mail.service.ts)
+- **Controller**: [src/mail/mail.controller.ts](mdc:src/mail/mail.controller.ts)
+- **Templates**: [src/mail/templates/](mdc:src/mail/templates)
+- **DTOs**: [src/mail/dto/](mdc:src/mail/dto)
+
+### Email Module
+- **Module**: [src/email/email.module.ts](mdc:src/email/email.module.ts)
+- **Service**: [src/email/email.service.ts](mdc:src/email/email.service.ts)
+- **Controller**: [src/email/email.controller.ts](mdc:src/email/email.controller.ts)
+
+## Integration Patterns
+
+### HTTP Client Usage
+- Use `@nestjs/axios` for HTTP requests
+- Implement proper error handling and retries
+- Use interceptors for request/response logging
+- Implement rate limiting for external APIs
+
+### Authentication
+- Use API keys for external service authentication
+- Implement token-based authentication where required
+- Store sensitive credentials in environment variables
+- Use AWS IAM roles for AWS service access
+
+### Error Handling
+- Implement circuit breaker patterns for external services
+- Use fallback mechanisms for service failures
+- Log integration errors for debugging
+- Implement retry logic with exponential backoff
+
+## Configuration Management
+
+### External Service Config
+- Store API endpoints in configuration files
+- Use environment-specific configurations
+- Implement feature flags for service availability
+- Monitor service health and availability
+
+

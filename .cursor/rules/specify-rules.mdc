@@ -1,0 +1,58 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+# Qredible Service API - Project Overview
+
+This is a comprehensive NestJS middleware application that serves as the backend API for the Qredible platform. The application handles various business operations including document processing, compliance monitoring, user management, and integration with external services.
+
+## Application Entry Points
+
+- **Main Entry**: [src/main.ts](mdc:src/main.ts) - Application bootstrap and configuration
+- **Root Module**: [src/app.module.ts](mdc:src/app.module.ts) - Main application module with all feature modules
+- **Configuration**: [config/default.yml](mdc:config/default.yml) - Application configuration
+- **Package Config**: [package.json](mdc:package.json) - Dependencies and scripts
+
+## Core Architecture
+
+The application follows NestJS modular architecture with the following key components:
+
+### Feature Modules
+- **Authentication**: [src/auth/](mdc:src/auth) - JWT-based authentication
+- **User Management**: [src/user/](mdc:src/user) - User CRUD operations
+- **Company Management**: [src/company/](mdc:src/company) - Company and client operations
+- **Document Processing**: [src/document/](mdc:src/document), [src/documentConversion/](mdc:src/documentConversion), [src/pdfConversion/](mdc:src/pdfConversion)
+- **OCR Services**: [src/ocr/](mdc:src/ocr), [src/ocrDataExtraction/](mdc:src/ocrDataExtraction) - Document text extraction
+- **Compliance**: [src/compliance/](mdc:src/compliance), [src/coa/](mdc:src/coa) - Compliance monitoring
+- **External Integrations**: [src/google/](mdc:src/google), [src/bbb/](mdc:src/bbb), [src/fda/](mdc:src/fda), [src/zyte/](mdc:src/zyte)
+- **Queue Processing**: [src/task/](mdc:src/task) - Background job processing
+- **Scheduling**: [src/scheduler/](mdc:src/scheduler) - Cron-based scheduled tasks
+
+### Common Infrastructure
+- **Entities**: [src/common/entity/](mdc:src/common/entity) - Database models
+- **Repositories**: [src/common/repository/](mdc:src/common/repository) - Data access layer
+- **Services**: [src/common/service/](mdc:src/common/service) - Base service classes
+- **DTOs**: [src/common/dto/](mdc:src/common/dto) - Data transfer objects
+- **Enums**: [src/common/enum/](mdc:src/common/enum) - Application enums
+- **Constants**: [src/common/constant/](mdc:src/common/constant) - Application constants
+
+## Key Technologies
+
+- **Framework**: NestJS with TypeScript
+- **Database**: MySQL with TypeORM
+- **Queue System**: Redis with Bull
+- **Caching**: Redis
+- **File Storage**: AWS S3
+- **Document Processing**: AWS Textract, Puppeteer
+- **Email**: Nodemailer with Handlebars templates
+- **Logging**: Winston with daily rotation
+- **API Documentation**: Swagger/OpenAPI
+
+## Development Workflow
+
+- **Scripts**: Use `yarn start:dev` for development
+- **Testing**: Unit tests in [test/unit/](mdc:test/unit)
+- **Linting**: ESLint with Prettier formatting
+- **Database**: TypeORM migrations and seeding
+- **Docker**: [Dockerfile](mdc:Dockerfile) and [docker-compose.yml](mdc:docker-compose.yml) for containerization

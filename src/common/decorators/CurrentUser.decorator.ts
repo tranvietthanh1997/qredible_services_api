@@ -1,0 +1,16 @@
+/*
+ * Copyright (c) 2024, Qredible <support@qredible.com>
+ * All rights reserved.
+ */
+import { createParamDecorator, ExecutionContext } from '@nestjs/common';
+
+export const CurrentUser = createParamDecorator((field: string | undefined, ctx: ExecutionContext) => {
+  const req = ctx.switchToHttp().getRequest();
+  const user = req.user;
+
+  if (!user) {
+    return;
+  }
+
+  return field ? user[field] : user;
+});

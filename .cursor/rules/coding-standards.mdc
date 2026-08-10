@@ -1,0 +1,370 @@
+---
+description:
+globs: *.js,*.ts
+alwaysApply: true
+---
+# NestJS Best Practices and TypeScript Guidelines
+
+## TypeScript General Guidelines
+
+### Basic Principles
+
+- Use English for all code and documentation
+- Always declare the type of each variable and function (parameters and return value)
+- Avoid using `any` - create necessary types instead
+- Use JSDoc to document public classes and methods
+- Don't leave blank lines within a function
+- One export per file
+
+### Nomenclature
+
+- **Classes**: Use PascalCase (e.g., `UserService`, `DocumentController`)
+- **Variables, Functions, Methods**: Use camelCase (e.g., `getUserById`, `isValidEmail`)
+- **Files and Directories**: Use kebab-case (e.g., `user.service.ts`, `document-conversion/`)
+- **Environment Variables**: Use UPPERCASE (e.g., `DATABASE_URL`, `JWT_SECRET`)
+- **Constants**: Avoid magic numbers, define constants
+- **Functions**: Start with a verb (e.g., `createUser`, `validateDocument`)
+- **Boolean Variables**: Use verbs (e.g., `isLoading`, `hasError`, `canDelete`)
+- **Complete Words**: Use complete words instead of abbreviations (except standard ones like API, URL)
+
+### Functions
+
+- Write short functions with a single purpose (less than 20 instructions)
+- Name functions with a verb and something else
+- Boolean returns: use `isX`, `hasX`, `canX` (e.g., `isValidEmail`, `hasPermission`)
+- Void functions: use `executeX`, `saveX` (e.g., `executePayment`, `saveDocument`)
+- Avoid nesting blocks by using early returns and utility functions
+- Use higher-order functions (map, filter, reduce) to avoid nesting
+- Use arrow functions for simple functions (less than 3 instructions)
+- Use named functions for complex functions
+- Use default parameter values instead of null/undefined checks
+- Reduce function parameters using RO-RO pattern (Request Object - Response Object)
+- Use a single level of abstraction
+
+### Data
+
+- Don't abuse primitive types - encapsulate data in composite types
+- Avoid data validations in functions - use classes with internal validation
+- Prefer immutability for data
+- Use `readonly` for data that doesn't change
+- Use `as const` for literals that don't change
+
+### Classes
+
+- Follow SOLID principles
+- Prefer composition over inheritance
+- Declare interfaces to define contracts
+- Write small classes with single purpose:
+  - Less than 200 instructions
+  - Less than 10 public methods
+  - Less than 10 properties
+
+### Exceptions
+
+- Use exceptions to handle unexpected errors
+- Catch exceptions only to:
+  - Fix an expected problem
+  - Add context
+  - Otherwise, use a global handler
+
+### Testing
+
+- Follow Arrange-Act-Assert convention
+- Name test variables clearly: `inputX`, `mockX`, `actualX`, `expectedX`
+- Write unit tests for each public function
+- Use test doubles to simulate dependencies
+- Write acceptance tests for each module
+- Follow Given-When-Then convention
+
+## NestJS Specific Guidelines
+
+### Modular Architecture
+
+#### Module Organization
+- **One module per main domain/route**: [src/user/](mdc:src/user), [src/company/](mdc:src/company)
+- **One controller per route**: [src/user/user.controller.ts](mdc:src/user/user.controller.ts)
+- **Secondary controllers for sub-routes**: [src/common/controller/](mdc:src/common/controller)
+- **Models folder with data types**: [src/common/dto/](mdc:src/common/dto), [src/common/ro/](mdc:src/common/ro)
+- **Services with business logic**: [src/common/service/](mdc:src/common/service)
+- **Entities for data persistence**: [src/common/entity/](mdc:src/common/entity)
+- **One service per entity**: [src/user/user.service.ts](mdc:src/user/user.service.ts)
+
+#### Core Module Structure
+- **Global filters**: [src/common/filter/ControllerException.filter.ts](mdc:src/common/filter/ControllerException.filter.ts)
+- **Global middlewares**: [src/common/middlewares/rawBody.middleware.ts](mdc:src/common/middlewares/rawBody.middleware.ts)
+- **Guards for permissions**: [src/auth/](mdc:src/auth)
+- **Interceptors**: [src/common/interceptor/CustomLogging.interceptor.ts](mdc:src/common/interceptor/CustomLogging.interceptor.ts)
+
+#### Shared Module
+- **Utilities**: [src/common/helper/](mdc:src/common/helper)
+- **Shared business logic**: [src/shared/](mdc:src/shared)
+- **Common constants**: [src/common/constant/](mdc:src/common/constant)
+- **Common enums**: [src/common/enum/](mdc:src/common/enum)
+
+### Controller Best Practices
+
+#### Structure
+```typescript
+@Controller('users')
+export class UserController {
+  constructor(private readonly userService: UserService) {}
+
+  @Get(':id')
+  async getUserById(@Param('id') id: string): Promise<UserRO> {
+    return this.userService.findById(id);
+  }
+
+  @Post()
+  async createUser(@Body() createUserDto: CreateUserDto): Promise<UserRO> {
+    return this.userService.create(createUserDto);
+  }
+}
+```
+
+#### Guidelines
+- Use DTOs validated with `class-validator` for inputs
+- Declare simple types for outputs (RO - Response Objects)
+- Keep controllers thin - delegate business logic to services
+- Use proper HTTP decorators (`@Get`, `@Post`, `@Put`, `@Delete`)
+- Implement proper error handling with custom exceptions
+
+### Service Best Practices
+
+#### Structure
+```typescript
+@Injectable()
+export class UserService {
+  constructor(
+    private readonly userRepository: UserRepository,
+    private readonly logger: Logger
+  ) {}
+
+  async findById(id: string): Promise<UserRO> {
+    const user = await this.userRepository.findOne(id);
+    if (!user) {
+      throw new NotFoundException(`User with ID ${id} not found`);
+    }
+    return this.mapToRO(user);
+  }
+
+  async create(createUserDto: CreateUserDto): Promise<UserRO> {
+    const user = this.userRepository.create(createUserDto);
+    const savedUser = await this.userRepository.save(user);
+    return this.mapToRO(savedUser);
+  }
+}
+```
+
+#### Guidelines
+- Inject dependencies through constructor
+- Use repositories for data access
+- Implement proper error handling
+- Use logging for debugging and monitoring
+- Keep methods focused and single-purpose
+
+### DTO and Validation
+
+#### Input DTOs
+```typescript
+export class CreateUserDto {
+  @IsString()
+  @IsNotEmpty()
+  readonly firstName: string;
+
+  @IsString()
+  @IsNotEmpty()
+  @IsEmail()
+  readonly email: string;
+
+  @IsOptional()
+  @IsString()
+  readonly phoneNumber?: string;
+}
+```
+
+#### Response Objects (ROs)
+```typescript
+export class UserRO {
+  readonly id: string;
+  readonly firstName: string;
+  readonly email: string;
+  readonly createdAt: Date;
+}
+```
+
+### Entity Best Practices
+
+#### Structure
+```typescript
+@Entity('users')
+export class UserEntity extends AbstractEntity {
+  @Column({ type: 'varchar', length: 255 })
+  readonly firstName: string;
+
+  @Column({ type: 'varchar', length: 255, unique: true })
+  readonly email: string;
+
+  @Column({ type: 'varchar', length: 20, nullable: true })
+  readonly phoneNumber?: string;
+}
+```
+
+#### Guidelines
+- Extend base entity: [src/common/entity/Abstract.entity.ts](mdc:src/common/entity/Abstract.entity.ts)
+- Use proper TypeORM decorators
+- Define relationships clearly
+- Use appropriate column types and constraints
+- Implement proper indexing
+
+### Repository Pattern
+
+#### Base Repository
+Extend the base repository: [src/common/repository/Base.repository.ts](mdc:src/common/repository/Base.repository.ts)
+
+#### Custom Repository
+```typescript
+@Injectable()
+export class UserRepository extends BaseRepository<UserEntity> {
+  constructor() {
+    super(UserEntity);
+  }
+
+  async findByEmail(email: string): Promise<UserEntity | null> {
+    return this.findOne({ where: { email } });
+  }
+}
+```
+
+### Exception Handling
+
+#### Custom Exceptions
+```typescript
+export class UserNotFoundException extends APIError {
+  constructor(userId: string) {
+    super(`User with ID ${userId} not found`, HttpStatus.NOT_FOUND);
+  }
+}
+```
+
+#### Global Exception Filter
+Use the global exception filter: [src/common/filter/ControllerException.filter.ts](mdc:src/common/filter/ControllerException.filter.ts)
+
+### Testing Guidelines
+
+#### Unit Tests
+```typescript
+describe('UserService', () => {
+  let service: UserService;
+  let mockRepository: jest.Mocked<UserRepository>;
+
+  beforeEach(async () => {
+    const module = await Test.createTestingModule({
+      providers: [
+        UserService,
+        {
+          provide: UserRepository,
+          useValue: createMockRepository(),
+        },
+      ],
+    }).compile();
+
+    service = module.get<UserService>(UserService);
+    mockRepository = module.get(UserRepository);
+  });
+
+  describe('findById', () => {
+    it('should return user when found', async () => {
+      // Arrange
+      const inputUserId = '123';
+      const mockUser = createMockUser();
+      const expectedUser = createExpectedUserRO();
+      mockRepository.findOne.mockResolvedValue(mockUser);
+
+      // Act
+      const actualUser = await service.findById(inputUserId);
+
+      // Assert
+      expect(actualUser).toEqual(expectedUser);
+      expect(mockRepository.findOne).toHaveBeenCalledWith(inputUserId);
+    });
+  });
+});
+```
+
+#### E2E Tests
+```typescript
+describe('UserController (e2e)', () => {
+  let app: INestApplication;
+
+  beforeEach(async () => {
+    const moduleFixture = await Test.createTestingModule({
+      imports: [AppModule],
+    }).compile();
+
+    app = moduleFixture.createNestApplication();
+    await app.init();
+  });
+
+  it('/users/:id (GET)', () => {
+    return request(app.getHttpServer())
+      .get('/users/123')
+      .expect(200)
+      .expect((res) => {
+        expect(res.body.id).toBe('123');
+      });
+  });
+});
+```
+
+### Configuration Management
+
+#### Environment Configuration
+- Use the `config` package: [config/default.yml](mdc:config/default.yml)
+- Access config via `config.get('section.key')`
+- Use environment-specific configs: [config/dev.yml](mdc:config/dev.yml), [config/prod.yml](mdc:config/prod.yml)
+
+#### Configuration Service
+```typescript
+@Injectable()
+export class ConfigService {
+  getDatabaseConfig() {
+    return config.get('db');
+  }
+
+  getRedisConfig() {
+    return config.get('redis');
+  }
+}
+```
+
+### Logging and Monitoring
+
+#### Winston Configuration
+- Use Winston for logging: [src/configuration/loggerConfig.ts](mdc:src/configuration/loggerConfig.ts)
+- Implement structured logging
+- Use appropriate log levels (error, warn, info, debug)
+
+#### Logging in Services
+```typescript
+@Injectable()
+export class UserService {
+  private readonly logger = new Logger(UserService.name);
+
+  async createUser(createUserDto: CreateUserDto): Promise<UserRO> {
+    this.logger.log(`Creating user with email: ${createUserDto.email}`);
+
+    try {
+      const user = await this.userRepository.create(createUserDto);
+      this.logger.log(`User created successfully with ID: ${user.id}`);
+      return this.mapToRO(user);
+    } catch (error) {
+      this.logger.error(`Failed to create user: ${error.message}`, error.stack);
+      throw error;
+    }
+  }
+}
+```
+
+
+
+

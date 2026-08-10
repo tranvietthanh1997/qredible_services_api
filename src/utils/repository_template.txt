@@ -1,0 +1,8 @@
+import { BaseRepository } from './Base.repository';
+import { CustomRepository } from '~common/decorators';
+import { <ENTITY_NAME>Entity } from '~common/entities/<ENTITY_NAME>.entity';
+
+@CustomRepository(<ENTITY_NAME>Entity)
+export class <REPOSITORY_NAME> extends BaseRepository<<ENTITY_NAME>Entity> {
+  // Add custom methods here
+}

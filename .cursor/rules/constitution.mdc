@@ -1,0 +1,10 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+# Spec Kit Constitution
+
+<!-- SPECKIT START -->
+Use [.specify/memory/constitution.md](mdc:.specify/memory/constitution.md) as the source of truth for project principles and governance.
+<!-- SPECKIT END -->

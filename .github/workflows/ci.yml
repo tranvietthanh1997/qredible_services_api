@@ -1,0 +1,108 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+    branches:
+      - '**'
+
+env:
+  NODE_OPTIONS: "--max-old-space-size=4096"
+
+jobs:
+  build-and-test:
+    name: Build and Test Project
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Get Commit Author Email
+        id: get_email
+        run: |
+          EMAIL=$(git log -1 --pretty=format:'%ae')
+          if echo "$EMAIL" | grep -qE '@qredible\.com$'; then
+            echo "author_email=${EMAIL}" >> $GITHUB_OUTPUT
+          else
+            echo "author_email=" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18.17.0'
+          cache: 'yarn'
+
+      - name: Install Dependencies
+        run: yarn install --immutable
+
+      - name: Build Project
+        run: yarn build
+
+      - name: Run Unit Tests
+        run: yarn test:unit
+
+      - name: Send Email Notification
+        uses: dawidd6/action-send-mail@v3
+        if: always()
+        with:
+          server_address: ${{ secrets.SMTP_SERVER }}
+          server_port: ${{ secrets.SMTP_PORT }}
+          username: ${{ secrets.SMTP_USERNAME }}
+          password: ${{ secrets.SMTP_PASSWORD }}
+          subject: "GitHub Actions CI Run - ${{ job.status }}: ${{ github.repository }} (${{ github.ref_name }})"
+          to: ${{ steps.get_email.outputs.author_email && format('{0},ronaldo@qredible.com', steps.get_email.outputs.author_email) || 'ronaldo@qredible.com' }}
+          from: "GitHub Actions CI <noreply@qredible.com>"
+          html_body: |
+            <!DOCTYPE html>
+            <html>
+            <head>
+              <style>
+                body { font-family: Arial, sans-serif; line-height: 1.6; color: #333333; }
+                .container { padding: 20px; border: 1px solid #dddddd; border-radius: 5px; max-width: 600px; margin: 0 auto; }
+                .header { font-size: 18px; font-weight: bold; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #eaeaea; }
+                .status-success { color: #28a745; }
+                .status-failure { color: #dc3545; }
+                .details { margin-top: 15px; width: 100%; border-collapse: collapse; }
+                .details td { padding: 8px 10px; border-bottom: 1px solid #f0f0f0; }
+                .details td.label { font-weight: bold; width: 30%; }
+                .button-container { margin-top: 25px; text-align: center; }
+                .button { display: inline-block; padding: 10px 20px; background-color: #007bff; color: #ffffff !important; text-decoration: none; border-radius: 5px; font-weight: bold; }
+              </style>
+            </head>
+            <body>
+              <div class="container">
+                <div class="header">
+                  CI Workflow Run: 
+                  <span class="${{ job.status == 'success' && 'status-success' || 'status-failure' }}">
+                    ${{ job.status }}
+                  </span>
+                </div>
+                <p>The GitHub Actions CI workflow for <strong>${{ github.repository }}</strong> completed with status: <strong>${{ job.status }}</strong>.</p>
+                <table class="details">
+                  <tr>
+                    <td class="label">Repository:</td>
+                    <td>${{ github.repository }}</td>
+                  </tr>
+                  <tr>
+                    <td class="label">Branch:</td>
+                    <td>${{ github.ref_name }}</td>
+                  </tr>
+                  <tr>
+                    <td class="label">Commit SHA:</td>
+                    <td>${{ github.sha }}</td>
+                  </tr>
+                  <tr>
+                    <td class="label">Triggered By:</td>
+                    <td>${{ github.actor }}</td>
+                  </tr>
+                </table>
+                <div class="button-container">
+                  <a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" class="button">View Workflow Run</a>
+                </div>
+              </div>
+            </body>
+            </html>

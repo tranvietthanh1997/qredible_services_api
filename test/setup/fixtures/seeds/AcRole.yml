@@ -1,0 +1,32 @@
+entity: AcRoleEntity
+items:
+  acRoleSuperAdmin:
+    name: 'Super Admin'
+    system: 'Q-PLATFORM'
+    description: 'Super Admin'
+    active: true
+  acRoleCompanyOwner:
+    name: 'Company Owner'
+    system: 'Q-PLATFORM'
+    description: 'Company Owner'
+    active: true
+  acRoleUser:
+    name: 'User'
+    system: 'Q-PLATFORM'
+    description: 'User'
+    active: true
+  acRoleCompanyAdmin:
+    name: 'Company Admin'
+    system: 'Q-PLATFORM'
+    description: 'Company Admin'
+    active: true
+  acRoleWeakUser:
+    name: 'Weak User'
+    system: 'Q-PLATFORM'
+    description: 'Weak User'
+    active: true
+  acRoleQVaultUser:
+    name: 'Q-Vault User'
+    system: 'Q-VAULT'
+    description: 'Q-Vault User'
+    active: true

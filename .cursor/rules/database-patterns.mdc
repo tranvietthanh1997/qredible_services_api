@@ -1,0 +1,90 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+# Database Patterns and Entity Management
+
+## Entity Structure
+
+### Base Entity
+All entities extend the abstract base entity: [src/common/entity/Abstract.entity.ts](mdc:src/common/entity/Abstract.entity.ts)
+
+```typescript
+@PrimaryGeneratedColumn()
+id: number;
+
+@CreateDateColumn()
+createdAt: Date;
+
+@UpdateDateColumn()
+updatedAt: Date;
+```
+
+### Entity Organization
+- **User Management**: [src/common/entity/AcUser.entity.ts](mdc:src/common/entity/AcUser.entity.ts), [src/common/entity/AcRole.entity.ts](mdc:src/common/entity/AcRole.entity.ts)
+- **Company Management**: [src/common/entity/Company.entity.ts](mdc:src/common/entity/Company.entity.ts), [src/common/entity/CompanyMember.entity.ts](mdc:src/common/entity/CompanyMember.entity.ts)
+- **Document Management**: [src/common/entity/Document.entity.ts](mdc:src/common/entity/Document.entity.ts), [src/common/entity/DocumentConversion.entity.ts](mdc:src/common/entity/DocumentConversion.entity.ts)
+- **Product Management**: [src/common/entity/Product.entity.ts](mdc:src/common/entity/Product.entity.ts), [src/common/entity/ProductCoa.entity.ts](mdc:src/common/entity/ProductCoa.entity.ts)
+
+## Repository Pattern
+
+### Base Repository
+Extend the base repository for common operations: [src/common/repository/Base.repository.ts](mdc:src/common/repository/Base.repository.ts)
+
+### Repository Examples
+- **User Repository**: [src/common/repository/AcUser.repository.ts](mdc:src/common/repository/AcUser.repository.ts)
+- **Company Repository**: [src/common/repository/Company.repository.ts](mdc:src/common/repository/Company.repository.ts)
+- **Document Repository**: [src/common/repository/Document.repository.ts](mdc:src/common/repository/Document.repository.ts)
+
+## Database Configuration
+
+### TypeORM Configuration
+- Main config: [src/configuration/index.ts](mdc:src/configuration/index.ts)
+- Environment-specific configs: [config/dev.yml](mdc:config/dev.yml), [config/prod.yml](mdc:config/prod.yml)
+
+### Migration Management
+- Use TypeORM CLI for migrations: `yarn typeorm migration:create -- -n MigrationName`
+- Run migrations: `yarn migrate`
+- Rollback: `yarn migration:rollback`
+
+## Data Transfer Objects (DTOs)
+
+### DTO Structure
+- **Base DTO**: [src/common/dto/BaseMulterFile.dto.ts](mdc:src/common/dto/BaseMulterFile.dto.ts)
+- **Validation**: Use `class-validator` decorators
+- **Transformation**: Use `class-transformer` decorators
+
+### Common DTOs
+- **API Response**: [src/common/ro/APIResponse.ro.ts](mdc:src/common/ro/APIResponse.ro.ts)
+- **Import Results**: [src/common/ro/ImportResult.ro.ts](mdc:src/common/ro/ImportResult.ro.ts)
+- **Email Attachments**: [src/common/ro/EmailAttachment.ro.ts](mdc:src/common/ro/EmailAttachment.ro.ts)
+
+## Database Relationships
+
+### Common Patterns
+- **One-to-Many**: Company to CompanyMembers
+- **Many-to-Many**: Users to Roles via AcUserRole
+- **Polymorphic**: Documents with different types
+- **Audit Trail**: Track changes with audit entities
+
+### Indexing Strategy
+- Primary keys are auto-indexed
+- Foreign keys should be indexed
+- Composite indexes for frequently queried combinations
+- Full-text indexes for search functionality
+
+## Query Optimization
+
+### Best Practices
+- Use TypeORM QueryBuilder for complex queries
+- Implement pagination for large datasets
+- Use eager loading sparingly to avoid N+1 queries
+- Cache frequently accessed data with Redis
+
+### Transaction Management
+- Use TypeORM transactions for multi-table operations
+- Implement proper error handling and rollback
+- Use database-level constraints for data integrity
+
+

@@ -1,0 +1,71 @@
+entity: UserEntity
+items:
+  userRoot:
+    email: 'root@qredible.com'
+    passwordHash: '$argon2i$v=19$m=4096,t=3,p=1$9iS0wdkMnnJOwPebjOfBEg$BWbVS6ONM8h/N1ncw/gGNfeoc8Od0m8K1mSTkjIyjOY' # 'password'
+    name: 'Root User'
+    system: 'Q-PLATFORM'
+    status: 'ACTIVE'
+
+  companyOwner1:
+    email: 'companyOwner1@qredible.com'
+    passwordHash: '$argon2i$v=19$m=4096,t=3,p=1$9iS0wdkMnnJOwPebjOfBEg$BWbVS6ONM8h/N1ncw/gGNfeoc8Od0m8K1mSTkjIyjOY' # 'password'
+    name: 'Company Owner 1'
+    system: 'Q-PLATFORM'
+    status: 'ACTIVE'
+
+  companyOwner2:
+    email: 'companyOwner2@qredible.com'
+    passwordHash: '$argon2i$v=19$m=4096,t=3,p=1$9iS0wdkMnnJOwPebjOfBEg$BWbVS6ONM8h/N1ncw/gGNfeoc8Od0m8K1mSTkjIyjOY' # 'password'
+    name: 'Company Owner 2'
+    system: 'Q-PLATFORM'
+    status: 'ACTIVE'
+
+  companyOwner3:
+    email: 'companyOwner3@qredible.com'
+    passwordHash: '$argon2i$v=19$m=4096,t=3,p=1$9iS0wdkMnnJOwPebjOfBEg$BWbVS6ONM8h/N1ncw/gGNfeoc8Od0m8K1mSTkjIyjOY' # 'password'
+    name: 'Company Owner 3'
+    system: 'Q-PLATFORM'
+    status: 'ACTIVE'
+
+  companyOwner4:
+    email: 'companyOwner4@qredible.com'
+    passwordHash: '$argon2i$v=19$m=4096,t=3,p=1$9iS0wdkMnnJOwPebjOfBEg$BWbVS6ONM8h/N1ncw/gGNfeoc8Od0m8K1mSTkjIyjOY' # 'password'
+    name: 'Company Owner 4'
+    system: 'Q-PLATFORM'
+    status: 'ACTIVE'
+
+  companyOwner5:
+    email: 'companyOwner5@qredible.com'
+    passwordHash: '$argon2i$v=19$m=4096,t=3,p=1$9iS0wdkMnnJOwPebjOfBEg$BWbVS6ONM8h/N1ncw/gGNfeoc8Od0m8K1mSTkjIyjOY' # 'password'
+    name: 'Company Owner 5'
+    system: 'Q-PLATFORM'
+    status: 'ACTIVE'
+
+  companyOwner6:
+    email: 'companyOwner6@qredible.com'
+    passwordHash: '$argon2i$v=19$m=4096,t=3,p=1$9iS0wdkMnnJOwPebjOfBEg$BWbVS6ONM8h/N1ncw/gGNfeoc8Od0m8K1mSTkjIyjOY' # 'password'
+    name: 'Company Owner 6'
+    system: 'Q-PLATFORM'
+    status: 'ACTIVE'
+
+  teamMember1:
+    email: 'teamMember1@qredible.com'
+    passwordHash: '$argon2i$v=19$m=4096,t=3,p=1$9iS0wdkMnnJOwPebjOfBEg$BWbVS6ONM8h/N1ncw/gGNfeoc8Od0m8K1mSTkjIyjOY' # 'password'
+    name: 'Team Member 1'
+    system: 'Q-PLATFORM'
+    status: 'ACTIVE'
+
+  teamMember2:
+    email: 'teamMember2@qredible.com'
+    passwordHash: '$argon2i$v=19$m=4096,t=3,p=1$9iS0wdkMnnJOwPebjOfBEg$BWbVS6ONM8h/N1ncw/gGNfeoc8Od0m8K1mSTkjIyjOY' # 'password'
+    name: 'Team Member 2'
+    system: 'Q-PLATFORM'
+    status: 'ACTIVE'
+
+  teamMember3:
+    email: 'teamMember3@qredible.com'
+    passwordHash: '$argon2i$v=19$m=4096,t=3,p=1$9iS0wdkMnnJOwPebjOfBEg$BWbVS6ONM8h/N1ncw/gGNfeoc8Od0m8K1mSTkjIyjOY' # 'password'
+    name: 'Team Member 3'
+    system: 'Q-PLATFORM'
+    status: 'ACTIVE'

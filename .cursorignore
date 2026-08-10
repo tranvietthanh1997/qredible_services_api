@@ -1,0 +1,29 @@
+node_modules/
+dist/
+build/
+.git/
+coverage/
+.next/
+.nuxt/
+*.lock
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+bun.lockb
+.env
+.env.*
+*.log
+*.map
+*.tsbuildinfo
+.tg/
+
+# nestjs (context-trim): shrink agent context when not focused on tests
+test/
+e2e/
+*.spec.ts
+
+config/*
+!config/default.yml
+
+# Local history
+.history/*

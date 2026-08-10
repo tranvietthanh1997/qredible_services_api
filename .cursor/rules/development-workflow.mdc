@@ -1,0 +1,159 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+# Development Workflow and Deployment
+
+## Development Environment
+
+### Prerequisites
+- **Node.js**: Version specified in [.nvmrc](mdc:.nvmrc)
+- **Yarn**: Package manager (version 3.2.0)
+- **MySQL**: Database server
+- **Redis**: Cache and queue server
+- **Docker**: For containerization
+
+### Setup Commands
+```bash
+# Install dependencies
+yarn install
+
+# Start development server
+yarn start:dev
+
+# Run tests
+yarn test:unit
+
+# Type checking
+yarn typecheck
+
+# Linting
+yarn lint
+```
+
+## Scripts Reference
+
+### Development Scripts
+- **`yarn start:dev`**: Start development server with watch mode
+- **`yarn start:debug`**: Start with debug mode
+- **`yarn build`**: Build production bundle
+- **`yarn start:prod`**: Start production server
+
+### Testing Scripts
+- **`yarn test:unit`**: Run unit tests
+- **`yarn test:e2e`**: Run end-to-end tests
+- **`yarn test:watch`**: Run tests in watch mode
+- **`yarn test:cov`**: Run tests with coverage
+
+### Database Scripts
+- **`yarn typeorm`**: TypeORM CLI
+- **`yarn migrate`**: Run database migrations
+- **`yarn migration:rollback`**: Rollback migrations
+- **`yarn seed`**: Run database seeding
+
+### Code Quality
+- **`yarn lint`**: Run ESLint
+- **`yarn format`**: Format code with Prettier
+- **`yarn typecheck`**: TypeScript type checking
+- **`yarn add-header`**: Add copyright headers
+
+## Configuration Management
+
+### Environment Configuration
+- **Default Config**: [config/default.yml](mdc:config/default.yml)
+- **Development Config**: [config/dev.yml](mdc:config/dev.yml)
+- **Production Config**: [config/prod.yml](mdc:config/prod.yml)
+
+### Configuration Structure
+```yaml
+server:
+  port: 5003
+  origin: 'http://localhost:3000'
+  requestJsonLimit: '8mb'
+
+db:
+  host: 'localhost'
+  type: 'mysql'
+  database: 'qredible_platform'
+
+redis:
+  host: 'localhost'
+  port: 6379
+```
+
+## Docker Deployment
+
+### Docker Configuration
+- **Dockerfile**: [Dockerfile](mdc:Dockerfile) - Production build
+- **Dockerfile.dev**: [Dockerfile.dev](mdc:Dockerfile.dev) - Development build
+- **Docker Compose**: [docker-compose.yml](mdc:docker-compose.yml) - Multi-service setup
+
+### Docker Commands
+```bash
+# Build production image
+docker build -t qredible-middleware .
+
+# Run with docker-compose
+docker-compose up -d
+
+# Development build
+docker build -f Dockerfile.dev -t qredible-middleware:dev .
+```
+
+## CI/CD Pipeline
+
+### Travis CI
+- **Configuration**: [.travis.yml](mdc:.travis.yml)
+- **Stages**: Build, test, deploy
+- **Environment**: Node.js, MySQL, Redis
+
+### Deployment Process
+1. **Build**: Compile TypeScript to JavaScript
+2. **Test**: Run unit and integration tests
+3. **Lint**: Check code quality
+4. **Deploy**: Deploy to production environment
+
+## Code Quality Tools
+
+### ESLint Configuration
+- **Config**: [.eslintrc.js](mdc:.eslintrc.js)
+- **Rules**: TypeScript, NestJS, Prettier integration
+- **Auto-fix**: `yarn lint` includes auto-fix
+
+### Prettier Configuration
+- **Config**: [.prettierrc](mdc:.prettierrc)
+- **Ignore**: [.prettierignore](mdc:.prettierignore)
+- **Format**: `yarn format` for code formatting
+
+### Git Hooks
+- **Husky**: [.husky/](mdc:.husky) - Git hooks
+- **Lint-staged**: [.lintstagedrc.json](mdc:.lintstagedrc.json) - Pre-commit linting
+- **Commitlint**: [.commitlintrc.json](mdc:.commitlintrc.json) - Commit message validation
+
+## Monitoring and Logging
+
+### Winston Logging
+- **Configuration**: [src/configuration/loggerConfig.ts](mdc:src/configuration/loggerConfig.ts)
+- **Daily Rotation**: Log files with date patterns
+- **Log Levels**: Error, warn, info, debug
+
+### Application Monitoring
+- **Health Checks**: Built into NestJS
+- **Performance Monitoring**: Winston logging
+- **Error Tracking**: Global exception filter
+
+## Security Considerations
+
+### Environment Variables
+- Store sensitive data in environment variables
+- Use different configs for different environments
+- Never commit secrets to version control
+
+### API Security
+- JWT authentication for API endpoints
+- CORS configuration for cross-origin requests
+- Rate limiting for API protection
+- Input validation with class-validator
+
+

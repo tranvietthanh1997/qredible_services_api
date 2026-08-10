@@ -1,0 +1,131 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+# Queue Processing and Background Jobs
+
+## Queue Architecture
+
+### Bull Queue System
+The application uses Bull queues with Redis for background job processing. Configuration is in [config/default.yml](mdc:config/default.yml) under the `queue` section.
+
+### Queue Configuration
+- **Document Conversion**: [src/documentConversion/DocumentConversion.processor.ts](mdc:src/documentConversion/DocumentConversion.processor.ts)
+- **Notification Processing**: [src/notification/](mdc:src/notification)
+- **Import Jobs**: [src/merchantProcessor/MpClientImport.processor.ts](mdc:src/merchantProcessor/MpClientImport.processor.ts)
+- **OCR Processing**: [src/ocrDataExtraction/](mdc:src/ocrDataExtraction)
+
+## Queue Types
+
+### Document Processing Queues
+- **Document Conversion**: Converts various file formats
+- **PDF Conversion**: Handles PDF-specific operations
+- **OCR Processing**: Text extraction from documents
+- **OCR Data Extraction**: Structured data extraction
+
+### Import Queues
+- **Prospect Import**: [src/prospect/](mdc:src/prospect)
+- **Product Import**: [src/product/](mdc:src/product)
+- **Issue Import**: [src/issue/GoogleIssueImport.processor.ts](mdc:src/issue/GoogleIssueImport.processor.ts)
+- **Client Import**: [src/merchantProcessor/MpClientImport.processor.ts](mdc:src/merchantProcessor/MpClientImport.processor.ts)
+
+### External Service Queues
+- **BBB Updates**: [src/bbb/](mdc:src/bbb)
+- **Google Issue Import**: [src/issue/](mdc:src/issue)
+- **Litigation Import**: [src/litigation/](mdc:src/litigation)
+- **Compliance Import**: [src/compliance/](mdc:src/compliance)
+
+## Processor Patterns
+
+### Base Processor
+Extend the base queue processor: [src/common/redis/BaseQueue.processor.ts](mdc:src/common/redis/BaseQueue.processor.ts)
+
+### Processor Structure
+```typescript
+@Injectable()
+export class DocumentConversionProcessor
+  extends BaseQueueProcessor
+  implements OnModuleInit
+{
+  constructor(
+    // Inject dependencies
+  ) {
+    const queueName = ConfigManager.getDocumentConversionQueueName();
+    super(queueName, ConfigManager.getDocumentConversionQueueConsumers());
+  }
+
+  async onModuleInit(): Promise<void> {
+    const autoStartup = ConfigManager.getDocumentConversionQueueAutoStartup();
+    if (autoStartup) {
+      await this.startConsumers();
+    }
+  }
+
+  async startConsumers(): Promise<void> {
+    await this.startConsumer({
+      processFunc: (job) => {
+        return this.processConvertDocumentToPdf(job);
+      }
+    });
+  }
+
+  async processConvertDocumentToPdf(job: Job<DocumentConversionDto>): Promise<void> {
+    // Job processing logic
+  }
+}
+```
+
+### Error Handling
+- Implement retry logic with exponential backoff
+- Use job failure handling for graceful degradation
+- Log errors for debugging and monitoring
+
+## Task Management
+
+### Task Module
+The task system is managed in [src/task/](mdc:src/task):
+- **Task Service**: [src/task/Task.service.ts](mdc:src/task/Task.service.ts)
+- **Task Processor**: [src/task/Task.processor.ts](mdc:src/task/Task.processor.ts)
+- **Task Types**: [src/task/type/](mdc:src/task/type)
+
+### Task Patterns
+- **Async Processing**: Long-running operations
+- **Batch Processing**: Multiple items in single job
+- **Scheduled Tasks**: Time-based job execution
+- **Priority Queues**: Different priority levels
+
+## Redis Configuration
+
+### Redis Client
+- **Redis Client**: [src/common/redis/RedisClient.ts](mdc:src/common/redis/RedisClient.ts)
+- **Redis Lock**: [src/redisLock/RedisLock.service.ts](mdc:src/redisLock/RedisLock.service.ts)
+- **Redis Cache**: [src/redisCache/RedisCache.service.ts](mdc:src/redisCache/RedisCache.service.ts)
+
+### Queue Configuration
+```yaml
+queue:
+  driver: 'redis'
+  documentConversion:
+    name: 'document-conversion'
+    consumers: 5
+    autoStartup: true
+```
+
+## Monitoring and Debugging
+
+### Queue Monitoring
+- Use Bull Board for queue visualization
+- Monitor job completion rates
+- Track failed jobs and retry attempts
+- Set up alerts for queue backlogs
+
+### Performance Optimization
+- Configure appropriate consumer counts
+- Use job priorities for critical operations
+- Implement job batching for efficiency
+- Monitor Redis memory usage
+
+
+
+

@@ -1,0 +1,33 @@
+db:
+  host: 'qredible-dev.cn8hvttyuhov.us-east-1.rds.amazonaws.com'
+  type: 'mysql'
+  port: 3306
+  username: 'root'
+  password: 'Ugpb35xcHqekDNvoU2nG'
+  synchronize: false
+  database: 'qredible_platform_mar_28_2025'
+
+redis:
+  host: 'localhost'
+  port: 6379
+  password: ''
+  db: ''
+  keyPrefix: 'qredible-louis:rtq-api'
+
+logger:
+  logLevel: 'debug'
+
+jwt:
+  expiresIn: 604800
+
+server:
+  port: 5002
+
+middleware:
+  redis:
+    host: 'localhost'
+    port: 6379
+    db: ''
+    password: 'drmcmtr'
+    username: ''
+    keyPrefix: 'qredible:rtq-api:jac1'

@@ -1,0 +1,82 @@
+server:
+  port: 5000
+  origin: 'http://localhost:3000'
+  requestJsonLimit: '8mb'
+  tempDir: '/home/qredible-services-api/temp'
+
+db:
+  host: 'localhost'
+  type: 'mysql'
+  username: 'root'
+  password: ''
+  port: 3306
+  database: 'qredible_platform'
+  synchronize: false
+  logging: false
+
+app:
+  fallbackLanguage: 'en'
+  name: 'Qredible Services API'
+  version: 'v0.1'
+  description: 'Official Qredible Services API'
+  appUrl: 'http://localhost:5000'
+  frontendUrl: 'http://localhost:3000'
+  sameSite: true
+
+jwt:
+  expiresIn: 14400 # 60 min
+  refreshExpiresIn: 604800
+  cookieExpiresIn: 604800
+  secret: 'Q2JkQHN0YXJ0dXAx'
+
+throttle:
+  global:
+    ttl: 60
+    limit: 60
+
+logger:
+  logDir: '/home/qredible-services-api/log_files'
+  logFileName: 'main_log'
+  logLevel: 'info'
+  logRequestResponse: true
+  # Excluded paths that their request and response won't be logged
+  # i.e.
+  #   - /api,
+  #   - "!regex:/plans\/\d+/"
+  logRequestResponseExcludePaths:
+    - '/api'
+    # - '!regex:plans\/\d+'
+
+redis:
+  host: 'localhost'
+  port: 6379
+  db: ''
+  password: 'drmcmtr'
+  username: ''
+  keyPrefix: 'qredible:qredible-services-api'
+
+aws:
+  region: 'us-east-1'
+  s3:
+    bucketName: 'qredible-repository-dev'
+    signedUrlExpireSeconds: 604800
+    tempFolder: 'temp'
+
+queue:
+  driver: 'redis'
+  # Redis queue job retention - limits stored completed/failed jobs to prevent storage overflow
+  defaultOptions:
+    removeOnComplete: 100
+    removeOnFail: 50
+
+middleware:
+  redis:
+    host: 'localhost'
+    port: 6379
+    db: ''
+    password: 'drmcmtr'
+    username: ''
+    keyPrefix: 'qredible:rtq-api'
+  queue:
+    notification:
+      name: 'notification'

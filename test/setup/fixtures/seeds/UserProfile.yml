@@ -1,0 +1,71 @@
+entity: UserProfileEntity
+items:
+  userProfileRoot:
+    firstName: 'Root'
+    lastName: 'User'
+    fullName: 'Root User'
+    phone: '{{phone.number}}'
+    user: '@userRoot'
+
+  userProfileCompanyOwner1:
+    firstName: 'Company'
+    lastName: 'Owner 1'
+    fullName: 'Company Owner 1'
+    phone: '{{phone.number}}'
+    user: '@companyOwner1'
+
+  userProfileCompanyOwner2:
+    firstName: 'Company'
+    lastName: 'Owner 2'
+    fullName: 'Company Owner 2'
+    phone: '{{phone.number}}'
+    user: '@companyOwner2'
+
+  userProfileCompanyOwner3:
+    firstName: 'Company'
+    lastName: 'Owner 3'
+    fullName: 'Company Owner 3'
+    phone: '{{phone.number}}'
+    user: '@companyOwner3'
+
+  userProfileCompanyOwner4:
+    firstName: 'Company'
+    lastName: 'Owner 4'
+    fullName: 'Company Owner 4'
+    phone: '{{phone.number}}'
+    user: '@companyOwner4'
+
+  userProfileCompanyOwner5:
+    firstName: 'Company'
+    lastName: 'Owner 5'
+    fullName: 'Company Owner 5'
+    phone: '{{phone.number}}'
+    user: '@companyOwner5'
+
+  userProfileCompanyOwner6:
+    firstName: 'Company'
+    lastName: 'Owner 6'
+    fullName: 'Company Owner 6'
+    phone: '{{phone.number}}'
+    user: '@companyOwner6'
+
+  userProfileTeamMember1:
+    firstName: 'Team'
+    lastName: 'Member 1'
+    fullName: 'Team Member 1'
+    phone: '{{phone.number}}'
+    user: '@teamMember1'
+
+  userProfileTeamMember2:
+    firstName: 'Team'
+    lastName: 'Member 2'
+    fullName: 'Team Member 2'
+    phone: '{{phone.number}}'
+    user: '@teamMember2'
+
+  userProfileTeamMember3:
+    firstName: 'Team'
+    lastName: 'Member 3'
+    fullName: 'Team Member 3'
+    phone: '{{phone.number}}'
+    user: '@teamMember3'

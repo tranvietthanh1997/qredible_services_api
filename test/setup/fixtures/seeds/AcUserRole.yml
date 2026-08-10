@@ -1,0 +1,29 @@
+entity: AcUserRoleEntity
+items:
+  acUserRoleRoot:
+    user: '@userRoot'
+    role: '@acRoleSuperAdmin'
+
+  acUserRoleCompanyOwner1:
+    user: '@companyOwner1'
+    role: '@acRoleCompanyOwner'
+
+  acUserRoleCompanyOwner2:
+    user: '@companyOwner2'
+    role: '@acRoleCompanyOwner'
+
+  acUserRoleCompanyOwner3:
+    user: '@companyOwner3'
+    role: '@acRoleCompanyOwner'
+
+  acUserRoleCompanyOwner4:
+    user: '@companyOwner4'
+    role: '@acRoleCompanyOwner'
+
+  acUserRoleCompanyOwner5:
+    user: '@companyOwner5'
+    role: '@acRoleCompanyOwner'
+
+  acUserRoleCompanyOwner6:
+    user: '@companyOwner6'
+    role: '@acRoleCompanyOwner'
